@@ -6,3 +6,4 @@ screenshots/*.png
 screenshots/*.jpg
 !screenshots/.gitkeep
 mysql-lab.ini
+local/
