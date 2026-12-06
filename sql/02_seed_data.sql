@@ -1,56 +1,55 @@
--- Task 2: linked test data for all eight tables.
 USE TPCH;
 
 INSERT INTO Region (regionkey, name, comment) VALUES
-  (1, 'AMERICA', 'North and South America'),
-  (2, 'ASIA', 'Asian region'),
-  (3, 'EUROPE', 'European region');
+(0, 'AFRICA', 'Africa region'),
+(1, 'AMERICA', 'America region'),
+(2, 'ASIA', 'Asia region'),
+(3, 'EUROPE', 'Europe region'),
+(4, 'MIDDLE EAST', 'Middle East region');
 
 INSERT INTO Nation (nationkey, name, regionkey, comment) VALUES
-  (10, 'CHINA', 2, 'Asian country'),
-  (11, 'JAPAN', 2, 'Asian country'),
-  (12, 'GERMANY', 3, 'European country'),
-  (13, 'BRAZIL', 1, 'American country');
+(1, 'ALGERIA', 0, 'Located in Africa'),
+(2, 'BRAZIL', 1, 'Located in America'),
+(3, 'CHINA', 2, 'Located in Asia'),
+(4, 'JAPAN', 2, 'Located in Asia'),
+(5, 'GERMANY', 3, 'Located in Europe');
 
 INSERT INTO Part (partkey, name, mfgr, brand, type, size, container, retailprice, comment) VALUES
-  (100, 'SCREW A', 'MFGR#1', 'BRAND#1', 'SMALL', 1, 'BOX', 5.00, 'Steel screw'),
-  (101, 'CHIP B', 'MFGR#2', 'BRAND#2', 'MEDIUM', 5, 'PACK', 150.00, 'Control chip'),
-  (102, 'CASE C', 'MFGR#1', 'BRAND#1', 'LARGE', 30, 'CRATE', 80.00, 'Plastic case');
+(1, 'Screw A', 'MFGR#1', 'BRAND#11', 'SMALL', 1, 'SM BOX', 0.50, 'Standard screw'),
+(2, 'Chip B', 'MFGR#2', 'BRAND#22', 'MEDIUM', 5, 'MD PKG', 150.00, 'High performance chip'),
+(3, 'Case C', 'MFGR#1', 'BRAND#11', 'LARGE', 50, 'LG CASE', 80.00, 'Plastic case'),
+(4, 'Drive Cabin D', 'MFGR#3', 'BRAND#33', 'LARGE', 200, 'LG CRATE', 50000.00, 'Simulation device');
 
 INSERT INTO Supplier (suppkey, name, address, nationkey, phone, acctbal, comment) VALUES
-  (1000, 'HUAWEI', 'Shenzhen, China', 10, '13800000001', 80000.00, 'Technology supplier'),
-  (1001, 'KINGBASE', 'Beijing, China', 10, '13800000002', 50000.00, 'Database supplier'),
-  (1002, 'SONY', 'Tokyo, Japan', 11, '13800000003', 65000.00, 'Electronics supplier'),
-  (1003, 'BOSCH', 'Berlin, Germany', 12, '13800000004', 70000.00, 'Industrial supplier');
+(101, 'Jincang Group', 'Beijing', 3, '138-0011-0011', 50000.00, 'Database supplier'),
+(102, 'Huawei', 'Shenzhen', 3, '139-0012-0012', 80000.00, 'Equipment supplier'),
+(103, 'SONY', 'Tokyo', 4, '135-0013-0013', 65000.00, 'Electronics supplier'),
+(104, 'Haidai', 'Dalian', 3, '133-7777-8888', 95000.00, 'Ship equipment supplier');
 
 INSERT INTO PartSupp (partkey, suppkey, availqty, supplycost, comment) VALUES
-  (100, 1000, 50, 2.00, 'HUAWEI screw supply'),
-  (100, 1001, 60, 2.20, 'KINGBASE screw supply'),
-  (101, 1000, 200, 120.00, 'HUAWEI chip supply'),
-  (101, 1002, 8, 130.00, 'SONY low stock chip supply'),
-  (102, 1001, 1000, 55.00, 'KINGBASE case supply'),
-  (102, 1003, 300, 65.00, 'BOSCH case supply');
+(1, 101, 50, 0.20, 'Screw supply'),
+(1, 103, 5000, 0.25, 'Screw supply'),
+(2, 101, 15, 180.50, 'Chip supply'),
+(3, 102, 2000, 60.00, 'Case supply'),
+(4, 104, 10, 42000.00, 'Drive cabin supply');
 
 INSERT INTO Customer (custkey, name, address, nationkey, phone, acctbal, mktsegment, comment) VALUES
-  (2000, 'ALICE', 'Guangzhou, China', 10, '18600000001', 10000.00, 'BUILDING', 'Regular customer'),
-  (2001, 'BOB', 'Shanghai, China', 10, '18600000002', 5000.00, 'AUTOMOBILE', 'Regular customer'),
-  (2002, 'CLARA', 'Beijing, China', 10, '18600000003', 18000.00, 'HOUSEHOLD', 'High balance customer'),
-  (2003, 'DAVID', 'Tokyo, Japan', 11, '18600000004', 9000.00, 'FURNITURE', 'Japanese customer');
+(201, 'Sujuku', 'Shanghai', 3, '186-1111-2222', 12000.00, 'BUILDING', 'Customer A'),
+(202, 'Zhang San', 'Guangzhou', 3, '186-3333-4444', 8500.00, 'AUTOMOBILE', 'Customer B'),
+(203, 'John Smith', 'New York', 2, '188-5555-6666', 25000.00, 'HOUSEHOLD', 'Customer C'),
+(204, 'Li Si', 'Beijing', 3, '138-5555-6666', 22000.00, 'FURNITURE', 'Customer D'),
+(205, 'Anna Muller', 'Berlin', 5, '189-7777-8888', 18000.00, 'BUILDING', 'Customer E');
 
 INSERT INTO Orders (orderkey, custkey, orderstatus, totalprice, orderdate, orderpriority, clerk, shippriority, comment) VALUES
-  (3000, 2000, 'F', 520.00, '2026-11-01', '1-URGENT', 'Clerk#001', 0, 'Alice first order'),
-  (3001, 2000, 'O', 900.00, '2026-11-05', '3-MEDIUM', 'Clerk#001', 0, 'Alice second order'),
-  (3002, 2001, 'F', 1500.00, '2026-11-08', '2-HIGH', 'Clerk#002', 1, 'Bob order'),
-  (3003, 2003, 'F', 300.00, '2026-11-10', '5-LOW', 'Clerk#003', 1, 'David order');
+(1001, 201, 'F', 1680.50, CURDATE() - INTERVAL 3 DAY, '1-URGENT', 'Clerk#0001', 0, 'Order 1'),
+(1002, 202, 'O', 800.00, CURDATE() - INTERVAL 10 DAY, '3-MEDIUM', 'Clerk#0002', 1, 'Order 2'),
+(1003, 201, 'F', 500.00, CURDATE() - INTERVAL 20 DAY, '5-LOW', 'Clerk#0001', 1, 'Order 3'),
+(1004, 204, 'O', 52000.00, CURDATE() - INTERVAL 2 DAY, '2-HIGH', 'Clerk#0003', 0, 'Order 4');
 
-INSERT INTO Lineitem (
-  orderkey, partkey, suppkey, linenumber, quantity, extendedprice, discount, tax,
-  returnflag, linestatus, shipdate, commitdate, receiptdate, shipinstruct, shipmode, comment
-) VALUES
-  (3000, 100, 1000, 1, 100.00, 500.00, 0.00, 0.08, 'N', 'F', '2026-11-02', '2026-11-01', '2026-11-04', 'DELIVER IN PERSON', 'TRUCK', 'Alice screws'),
-  (3001, 101, 1000, 1, 5.00, 750.00, 0.00, 0.08, 'N', 'O', '2026-11-06', '2026-11-05', '2026-11-08', 'DELIVER IN PERSON', 'AIR', 'Alice chips'),
-  (3002, 102, 1001, 1, 10.00, 800.00, 0.05, 0.08, 'A', 'F', '2026-11-09', '2026-11-08', '2026-11-12', 'TAKE BACK RETURN', 'MAIL', 'Bob cases'),
-  (3003, 100, 1001, 1, 50.00, 250.00, 0.00, 0.00, 'R', 'F', '2026-11-11', '2026-11-10', '2026-11-14', 'NONE', 'MAIL', 'David screws');
+INSERT INTO Lineitem (orderkey, partkey, suppkey, linenumber, quantity, extendedprice, discount, tax, returnflag, linestatus, shipdate, commitdate, receiptdate, shipinstruct, shipmode, comment) VALUES
+(1001, 2, 101, 1, 10, 1500.00, 0.05, 0.08, 'N', 'F', CURDATE(), CURDATE(), CURDATE(), 'TAKE BACK RETURN', 'AIR', 'Line 1'),
+(1001, 1, 101, 2, 500, 250.00, 0.05, 0.08, 'N', 'F', CURDATE(), CURDATE(), CURDATE(), 'TAKE BACK RETURN', 'AIR', 'Line 2'),
+(1002, 3, 102, 1, 10, 800.00, 0.00, 0.08, 'A', 'F', CURDATE(), CURDATE(), CURDATE(), 'DELIVER IN PERSON', 'TRUCK', 'Line 3'),
+(1003, 1, 103, 1, 1000, 250.00, 0.00, 0.00, 'R', 'F', CURDATE(), CURDATE(), CURDATE(), 'NONE', 'MAIL', 'Line 4'),
+(1004, 4, 104, 1, 1, 50000.00, 0.00, 0.13, 'N', 'O', CURDATE(), CURDATE(), CURDATE(), 'DELIVER IN PERSON', 'SHIP', 'Line 5');
 
--- Evidence query for Task 2.
-SELECT * FROM PartSupp ORDER BY partkey, suppkey;

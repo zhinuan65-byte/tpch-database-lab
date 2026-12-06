@@ -1,79 +1,63 @@
 USE TPCH;
 
--- Week 2
-INSERT INTO Region (regionkey, name, comment)
-VALUES (9, 'LAB_REGION', 'Weekly exploration');
+-- 第二周：插入相互关联的数据
+START TRANSACTION;
+INSERT INTO Region (regionkey, name, comment) VALUES (80, 'WEEK2 REGION', 'Week 2 exploration');
+INSERT INTO Nation (nationkey, name, regionkey, comment) VALUES (80, 'WEEK2 NATION', 80, 'Week 2 exploration');
+SELECT n.nationkey, n.name, r.name AS region_name
+FROM Nation n JOIN Region r ON r.regionkey = n.regionkey
+WHERE n.nationkey = 80;
+ROLLBACK;
 
-INSERT INTO Nation (nationkey, name, regionkey, comment)
-VALUES (90, 'LAB_NATION', 9, 'Weekly exploration');
-
-INSERT INTO Customer (custkey, name, address, nationkey, phone, acctbal, mktsegment, comment)
-VALUES (2090, 'LAB_CUSTOMER', 'Lab address', 90, '18600000900', 6000.00, 'BUILDING', 'Weekly exploration');
-
-INSERT INTO Orders (orderkey, custkey, orderstatus, totalprice, orderdate, orderpriority, clerk, shippriority, comment)
-VALUES (3090, 2090, 'O', 500.00, '2026-12-01', '3-MEDIUM', 'Clerk#090', 0, 'Weekly exploration');
-
-INSERT INTO Lineitem (
-  orderkey, partkey, suppkey, linenumber, quantity, extendedprice, discount, tax,
-  returnflag, linestatus, shipdate, commitdate, receiptdate, shipinstruct, shipmode, comment
-) VALUES (
-  3090, 100, 1000, 1, 10.00, 50.00, 0.00, 0.08,
-  'N', 'O', '2026-12-02', '2026-12-01', '2026-12-04', 'NONE', 'MAIL', 'Weekly exploration'
-);
-
--- Week 3
+-- 第三周：分组统计
 SELECT n.name AS nation_name, COUNT(s.suppkey) AS supplier_count
-FROM Nation AS n
-LEFT JOIN Supplier AS s ON s.nationkey = n.nationkey
+FROM Nation n
+LEFT JOIN Supplier s ON s.nationkey = n.nationkey
 GROUP BY n.nationkey, n.name
 ORDER BY supplier_count DESC, nation_name;
 
--- Week 4
-SELECT c.name AS customer_name, COUNT(o.orderkey) AS order_count
-FROM Customer AS c
-JOIN Orders AS o ON o.custkey = c.custkey
-GROUP BY c.custkey, c.name
-HAVING COUNT(o.orderkey) > 1;
+-- 第四周：未下订单的顾客
+SELECT c.custkey, c.name, c.acctbal
+FROM Customer c
+WHERE NOT EXISTS (
+    SELECT 1 FROM Orders o WHERE o.custkey = c.custkey
+);
 
--- Week 5
-UPDATE PartSupp AS ps
-JOIN Supplier AS s ON s.suppkey = ps.suppkey
-SET ps.availqty = ps.availqty - 50
-WHERE s.name = 'HUAWEI' AND ps.availqty >= 50;
+-- 第五周：视图查询
+DROP VIEW IF EXISTS V_Asia_Customer;
+CREATE VIEW V_Asia_Customer AS
+SELECT c.custkey, c.name, c.acctbal, n.name AS nation_name
+FROM Customer c
+JOIN Nation n ON n.nationkey = c.nationkey
+JOIN Region r ON r.regionkey = n.regionkey
+WHERE r.name = 'ASIA';
+SELECT * FROM V_Asia_Customer;
 
-SELECT ps.partkey, ps.suppkey, ps.availqty
-FROM PartSupp AS ps
-JOIN Supplier AS s ON s.suppkey = ps.suppkey
-WHERE s.name = 'HUAWEI';
-
--- Week 7 (run as root)
-CREATE ROLE IF NOT EXISTS 'auditor';
+-- 第七周：审计角色
+DROP USER IF EXISTS 'audit_user'@'localhost';
+DROP ROLE IF EXISTS 'auditor';
+CREATE ROLE 'auditor';
 GRANT SELECT ON TPCH.* TO 'auditor';
-CREATE USER IF NOT EXISTS 'audit_user'@'localhost' IDENTIFIED BY 'ChangeMe_2026!';
+CREATE USER 'audit_user'@'localhost' IDENTIFIED BY 'Audit_2026!';
 GRANT 'auditor' TO 'audit_user'@'localhost';
 SET DEFAULT ROLE 'auditor' TO 'audit_user'@'localhost';
 SHOW GRANTS FOR 'audit_user'@'localhost';
 
--- Week 8
-CREATE DATABASE IF NOT EXISTS TPCH_Test CHARACTER SET utf8mb4;
-USE TPCH_Test;
-
-CREATE TABLE IF NOT EXISTS Supplier_Test (
-  suppkey INT NOT NULL,
-  name CHAR(25) NOT NULL,
-  address VARCHAR(40) NOT NULL,
-  nationkey INT NOT NULL,
-  phone CHAR(15) NOT NULL,
-  acctbal DECIMAL(10, 2) NOT NULL,
-  comment VARCHAR(101),
-  CONSTRAINT PK_Supplier_Test PRIMARY KEY (suppkey)
-) ENGINE=InnoDB;
-
-INSERT INTO Supplier_Test (suppkey, name, address, nationkey, phone, acctbal, comment)
-VALUES (11, 'TEST_ONE', 'Address one', 101, '12345678', 0.00, 'First row');
-
--- Run separately to capture the duplicate primary-key error.
--- INSERT INTO Supplier_Test (suppkey, name, address, nationkey, phone, acctbal, comment)
--- VALUES (11, 'TEST_TWO', 'Address two', 102, '23456789', 0.00, 'Duplicate key');
-
+-- 第八周：实体完整性
+DROP DATABASE IF EXISTS TPCH_IntegrityTest;
+CREATE DATABASE TPCH_IntegrityTest CHARACTER SET utf8mb4;
+USE TPCH_IntegrityTest;
+CREATE TABLE Supplier (
+    suppkey INT NOT NULL,
+    name CHAR(25) NOT NULL,
+    address VARCHAR(40),
+    nationkey INT,
+    phone CHAR(15),
+    acctbal DECIMAL(12,2),
+    comment VARCHAR(101),
+    CONSTRAINT PK_Supplier PRIMARY KEY (suppkey)
+);
+INSERT INTO Supplier VALUES (11, 'Test Supplier A', 'Address A', 101, '12345678', 0.00, 'First row');
+INSERT INTO Supplier VALUES (11, 'Test Supplier B', 'Address B', 102, '23456789', 0.00, 'Duplicate key test');
 USE TPCH;
+

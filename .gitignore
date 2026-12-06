@@ -1,9 +1,13 @@
-.idea/
-.vscode/
-*.zip
-*.log
-screenshots/*.png
-screenshots/*.jpg
-!screenshots/.gitkeep
-mysql-lab.ini
-local/
+# 本地运行产物
+output/
+screenshots/
+tmp/
+
+# 本地 MySQL 实验实例配置
+mysql-tpch-lab.ini
+
+# 本地工具与临时文件
+.tools/
+python312.tar.gz
+python-build-release.json
+
