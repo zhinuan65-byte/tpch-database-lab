@@ -1,48 +1,48 @@
-# TPC-H Database Lab Report
+# TPC-H 数据库综合实验报告
 
-Student ID: [fill in locally]
+学号：[仅在本地填写]
 
-Name: [fill in locally]
+姓名：[仅在本地填写]
 
-Course: Database Principles and Applications
+课程：数据库原理与应用
 
-## 1. Environment
+## 1. 实验环境
 
-- DBMS: MySQL 8.4
-- Client: MySQL Workbench
-- Database: TPCH
+- 数据库管理系统：MySQL 8.4
+- 客户端工具：MySQL Workbench 或 MySQL 命令行客户端
+- 数据库名称：TPCH
 
-## 2. Database and Tables
+## 2. 数据库和数据表创建
 
-Include `01_schema.sql` and screenshots showing that the eight tables were created successfully. Explain the dependency order: Region, Nation, Part, Supplier, PartSupp, Customer, Orders, Lineitem.
+附上 `01_schema.sql` 的核心代码和 8 张表创建成功的截图。说明创建顺序为 Region、Nation、Part、Supplier、PartSupp、Customer、Orders、Lineitem；被引用的父表必须先创建。
 
-## 3. Test Data
+## 3. 测试数据插入
 
-Include `02_seed_data.sql`, screenshots of the successful inserts, and the `SELECT * FROM PartSupp` result. Explain why parent records must exist before child records.
+附上 `02_seed_data.sql` 的代码、插入成功截图和 `SELECT * FROM PartSupp` 查询结果。说明插入时同样必须先插入父表记录，再插入引用这些记录的子表数据。
 
-## 4. Integrity Constraints
+## 4. 完整性约束验证
 
-Run each invalid statement in `03_required_tasks.sql` independently. Include the SQL, MySQL error screenshot, and a short explanation for:
+将 `03_required_tasks.sql` 中的错误测试语句逐条执行，给出 SQL、报错截图和原因分析：
 
-1. Duplicate primary key
-2. Invalid foreign key on insert
-3. Deleting a referenced parent row
-4. Invalid price and invalid available quantity
+1. 主键重复。
+2. 插入时外键不存在。
+3. 删除仍被引用的父表记录。
+4. 零售价格与可用库存数量违反检查约束。
 
-Include the cascading-delete foreign-key definition and explain its effect.
+附上带 `ON DELETE CASCADE` 的 Nation 外键定义，并说明删除地区后其下国家记录会被自动删除。
 
-## 5. Complex Queries
+## 5. 复杂查询
 
-Include the Task 5 aggregation query and Task 6 correlated subquery, with result screenshots and short explanations. Include the optional `NOT EXISTS` query if completed.
+附上任务 5 的分组统计查询和任务 6 的相关子查询，展示运行结果并简要说明 `GROUP BY`、`HAVING` 与相关子查询的作用。可附加从未下过订单顾客的 `NOT EXISTS` 查询。
 
-## 6. Low-stock Trigger
+## 6. 库存预警触发器
 
-Include the log-table statement, trigger statement, two updates, and the final `StockAlert_Log` result. Explain why only a transition from at least 10 to below 10 creates a log row.
+附上预警日志表、触发器、两条测试更新语句以及 `StockAlert_Log` 结果。说明只有库存从不低于 10 变为低于 10 时才会生成预警日志。
 
-## 7. Weekly Exploration
+## 7. 周探索题
 
-Include one selected SQL statement and result screenshot from each of weeks 2, 3, 4, 5, 7, and 8. The selected statements are collected in `04_weekly_exploration.sql`.
+第 2、3、4、5、7、8 周各选一道题，附上 SQL 和运行截图。已选代码集中在 `04_weekly_exploration.sql`。
 
-## 8. Conclusion
+## 8. 实验总结
 
-Summarize the use of primary keys, foreign keys, check constraints, grouping, correlated subqueries, and triggers in this lab.
+总结主键、外键、检查约束、分组统计、相关子查询与触发器在本实验中的作用。
